@@ -6,6 +6,7 @@ Interview Buddy is a React + TypeScript + Vite MVP that simulates a frontend int
 
 - Home, selection, interview room, results, and dashboard pages
 - Round 1, Round 2, and System Design practice modes
+- System Design guide (`/system-design`): 20 frontend questions, each with requirements, high-level and low-level design diagrams, data model, APIs, a key flow, deep dives, trade-offs and follow-ups. Articles are Markdown with Mermaid diagrams in `src/content/system-design/`
 - Beginner, Intermediate, and Advanced difficulty selection
 - Five question-set variants for every difficulty level
 - AI interviewer chat flow with follow-ups and one-question-at-a-time behavior
