@@ -2,6 +2,29 @@
 
 Design the notification experience of a web app: toasts, an inbox with an unread badge, real-time delivery and browser push. It tests **delivery channels, deduplication, multi-tab behaviour, Service Workers, permissions and a clean internal API**.
 
+## The whole flow at a glance
+
+```flow
+== App is open
+app | One tab keeps a live connection (SSE) | Other tabs listen to it
+server | Something happens, sends a notification
+app | Drops duplicates, checks preferences
+screen | Shows a toast and raises the badge
+user | Opens the notification list
+server | Returns the history
+user | Clicks one
+screen | Opens that page and marks it read | Synced to other tabs and devices
+== Connection drops
+app | Reconnects with the last event id
+server | Sends what was missed | ! Too old: reload the inbox list
+== App is closed
+user | Has allowed push notifications | Asked only after a useful moment
+server | Sends the message to the push service
+app | Service Worker wakes up
+screen | Shows a system notification
+user | Taps it and the app opens
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

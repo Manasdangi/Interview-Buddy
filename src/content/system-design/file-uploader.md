@@ -2,6 +2,30 @@
 
 Design the upload experience of a cloud drive: many files, including very large ones, with progress, pause, resume and retry. It tests **chunked uploads, concurrency control, failure recovery, state per file and secure direct-to-storage uploads**.
 
+## The whole flow at a glance
+
+```flow
+== Start
+user | Drops a large video file
+app | Checks size and type | Server checks again
+server | Creates an upload and gives a part size
+screen | Shows the file with a progress bar
+== Upload in parts
+app | Cuts the file into parts | File is not loaded fully into memory
+server | Gives short-lived upload links
+app | Sends a few parts at a time | Straight to storage
+screen | Progress bar moves
+app | Saves each finished part number | ! Part fails: retry only that part
+== Network drops or tab closes
+screen | Shows "Paused"
+user | Returns and picks the same file
+server | Says which parts it already has
+app | Uploads only the missing parts
+== Finish
+server | Joins the parts and scans the file
+screen | Shows "Done" | Failed scan: shows "Rejected"
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

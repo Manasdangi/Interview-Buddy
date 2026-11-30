@@ -37,6 +37,7 @@ function useArticle(id: string) {
 export default function SystemDesignArticlePage() {
   const { questionId = '' } = useParams()
   const content = useRef<HTMLElement>(null)
+  const page = useRef<HTMLDivElement>(null)
   const { hash } = useLocation()
   const { markdown, failed, retry } = useArticle(questionId)
   const { revised, toggle } = useRevised()
@@ -48,6 +49,15 @@ export default function SystemDesignArticlePage() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [questionId])
+
+  // The site header wraps onto more rows on narrower screens, and whatever sticks has to sit below it.
+  useEffect(() => {
+    const header = document.querySelector('header')
+    if (!header) return
+    const observer = new ResizeObserver(() => page.current?.style.setProperty('--sd-header', `${header.offsetHeight}px`))
+    observer.observe(header)
+    return () => observer.disconnect()
+  }, [])
 
   // The text arrives after the page and the diagrams after the text, each pushing a linked section
   // further down. Stay on that section until the page settles or the reader takes over.
@@ -84,9 +94,9 @@ export default function SystemDesignArticlePage() {
   )
 
   return (
-    <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+    <div ref={page} className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
       <aside className="hidden lg:block">
-        <nav aria-label="On this page" className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto">
+        <nav aria-label="On this page" className="sticky top-[calc(var(--sd-header,79px)+1rem)] max-h-[calc(100vh-var(--sd-header,79px)-2rem)] overflow-y-auto">
           <Link to="/system-design" className="mb-3 flex items-center gap-2 px-3 text-sm font-semibold text-indigo-400">
             <ArrowLeft className="h-4 w-4" aria-hidden="true" /> All questions
           </Link>

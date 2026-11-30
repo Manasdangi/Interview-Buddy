@@ -2,6 +2,31 @@
 
 Split a large web application so that **several teams can build and deploy independently**. The interviewer wants judgement: when this is worth it, how parts are composed, what is shared, how they communicate, and how you stop one part from breaking the rest.
 
+## The whole flow at a glance
+
+```flow
+lanes: User | Shell app | Team apps | Servers
+== A team releases
+app | Cart team builds only its own app | No other team has to deploy
+server | The build goes to the CDN as a new version
+server | The manifest now points to it
+== User opens the site
+user | Opens the website
+screen | Shows header and menu | Handles login and routing
+user | Clicks "Cart"
+screen | Reads the manifest to find the cart app
+server | CDN sends the cart code
+screen | Mounts it, sharing one React | ! Load fails: only this area errors
+app | Cart app draws its page inside the shell
+== Apps talk to each other
+user | Adds an item on a product page
+app | Product app sends an "item added" event
+screen | Delivers it to whoever listens
+screen | Header cart count updates
+== Bad release
+server | Point the manifest back to the old version | Rollback in minutes
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

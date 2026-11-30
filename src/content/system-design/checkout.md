@@ -2,6 +2,29 @@
 
 Design a multi-step checkout ending in payment. Money is involved, so the interviewer looks for **correctness: no double charges, a trustworthy order total, safe handling of card data, recovery from refresh, redirects and timeouts**, plus good forms.
 
+## The whole flow at a glance
+
+```flow
+== Start checkout
+user | Presses Checkout
+server | Creates a session and holds stock | Server calculates the total
+screen | Shows the address step
+user | Enters address, picks delivery
+server | Saves it and updates the total | ! Price changed: show the new total
+== Pay
+user | Chooses a method, presses Pay
+screen | Disables the Pay button | Stops a double click
+app | Sends the request with an idempotency key | Retry can never charge twice
+server | Creates a payment with the provider
+screen | Provider's secure card fields confirm | Our code never sees the card
+user | Completes OTP or UPI approval
+== Confirm the result
+server | Provider tells our server (webhook) | This is the trusted answer
+app | Asks the server for the status | A return URL alone proves nothing
+screen | Shows success or failure
+screen | If unknown: shows "Pending" | ! Do not offer to pay again yet
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

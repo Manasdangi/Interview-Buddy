@@ -2,6 +2,28 @@
 
 Design a task board like Trello or Jira: columns of cards that can be dragged, edited by a team at once. It tests **drag and drop, ordering, optimistic updates, real-time sync, conflicts and accessible alternatives to dragging**.
 
+## The whole flow at a glance
+
+```flow
+== Open the board
+user | Opens a board
+server | Returns columns, cards and event number
+screen | Shows the board
+app | Subscribes to live changes
+== Drag a card
+user | Drags a card to "Done" | Keyboard and menu work too
+screen | Card follows the pointer
+user | Drops it
+app | Gives it a rank between its neighbours | Only this one card changes
+screen | Shows the new place at once
+app | Sends the move to the server
+server | Checks permission and gives it an order | ! Rejected: card moves back
+== Teammates see it
+server | Broadcasts the change to everyone
+app | Applies changes in order | ! Missed some: fetch the gap
+screen | Card moves on their screen too
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

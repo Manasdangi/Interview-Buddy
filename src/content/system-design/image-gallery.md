@@ -2,6 +2,29 @@
 
 Design a Pinterest-style gallery: columns of images with different heights, endless scrolling, and a detail view. It tests **layout algorithms, image performance, virtualization in two dimensions and layout stability**.
 
+## The whole flow at a glance
+
+```flow
+== First view
+user | Opens a board
+app | Asks for the first page of images
+server | Sends each image's size and colour | Also a cursor for the next page
+app | Places each one in the shortest column | Position is known before download
+screen | Shows colour boxes in place | Nothing shifts later
+screen | Loads the right image size | From the CDN, first row first
+== Scroll
+user | Scrolls down
+app | Picks only items near the viewport | Others are removed from the page
+app | Near the end: asks for more | ! Fails: keep the grid, show Retry
+server | Returns the next page
+screen | Appends below existing images | Old ones never move
+== Open one image
+user | Clicks an image
+screen | Opens it over the grid with its own URL
+user | Presses Back
+screen | Grid is exactly where it was
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

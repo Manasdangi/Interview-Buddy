@@ -2,6 +2,32 @@
 
 Design the web client of an interactive map like Google Maps: pan, zoom, search and markers. It tests **tiles, coordinate math, rendering pipelines, caching, gesture performance and handling many points**.
 
+## The whole flow at a glance
+
+```flow
+== Open the map
+user | Opens the map
+app | Sets the camera: centre and zoom
+app | Works out which tiles cover the screen
+server | Tile CDN sends those tiles
+app | Worker decodes them
+screen | Draws the map
+== Pan and zoom
+user | Drags or pinches
+screen | Redraws every frame | Uses cached or parent tiles meanwhile
+app | Cancels tiles no longer needed
+server | Sends the new tiles | ! Fails: keep blurry parent, retry
+screen | Sharp detail appears
+== Search
+user | Searches "cafe"
+app | Sends the text and visible area
+server | Returns places, grouped if many
+screen | Shows markers and a results list
+user | Picks one and asks for a route
+server | Returns the route line
+screen | Draws it on the map
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

@@ -10,12 +10,12 @@ const palettes = {
   light: {
     primaryColor: '#eef2ff', primaryBorderColor: '#6366f1', primaryTextColor: '#0f172a', lineColor: '#64748b',
     secondaryColor: '#ecfeff', tertiaryColor: '#f8fafc', background: '#ffffff', actorBkg: '#eef2ff', actorBorder: '#6366f1',
-    noteBkgColor: '#fef3c7', noteBorderColor: '#d97706', noteTextColor: '#0f172a', clusterBkg: '#f8fafc', clusterBorder: '#cbd5e1',
+    sequenceNumberColor: '#ffffff', noteBkgColor: '#fef3c7', noteBorderColor: '#d97706', noteTextColor: '#0f172a', clusterBkg: '#f8fafc', clusterBorder: '#cbd5e1',
   },
   dark: {
     darkMode: true, primaryColor: '#1e1b4b', primaryBorderColor: '#818cf8', primaryTextColor: '#e2e8f0', lineColor: '#94a3b8',
     secondaryColor: '#083344', tertiaryColor: '#0f172a', background: '#020617', actorBkg: '#1e1b4b', actorBorder: '#818cf8',
-    noteBkgColor: '#451a03', noteBorderColor: '#d97706', noteTextColor: '#fef3c7', clusterBkg: '#0f172a', clusterBorder: '#334155',
+    sequenceNumberColor: '#020617', noteBkgColor: '#451a03', noteBorderColor: '#d97706', noteTextColor: '#fef3c7', clusterBkg: '#0f172a', clusterBorder: '#334155',
     textColor: '#e2e8f0',
   },
 }
@@ -29,7 +29,7 @@ function draw(source: string, theme: Theme) {
       theme: 'base',
       themeVariables: { ...palettes[theme], fontFamily: 'Inter, ui-sans-serif, system-ui, sans-serif', fontSize: '14px' },
       flowchart: { useMaxWidth: false, curve: 'basis' },
-      sequence: { useMaxWidth: false, mirrorActors: false, wrap: true },
+      sequence: { useMaxWidth: false, mirrorActors: false, wrap: true, showSequenceNumbers: true },
       class: { useMaxWidth: false },
       state: { useMaxWidth: false },
     })

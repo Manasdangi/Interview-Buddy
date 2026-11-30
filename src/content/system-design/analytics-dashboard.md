@@ -2,6 +2,29 @@
 
 Design a dashboard of charts and tables with shared filters, possibly with live data. It tests **data fetching for many widgets, rendering large datasets, chart technology, layout configuration, real-time updates and resilience** when some widgets fail.
 
+## The whole flow at a glance
+
+```flow
+== Open the dashboard
+user | Opens a dashboard link
+app | Reads filters and date range from the URL
+server | Returns the layout and widget list
+screen | Draws empty cards in their places
+app | Queries visible widgets first | Same query is sent only once
+server | Returns results as each is ready | ! One fails: only that card errors
+app | Reduces big data in a worker | Keeps peaks: min and max
+screen | Charts fill in one by one
+== Change a filter
+user | Picks "Last 30 days"
+app | Updates the URL, cancels old queries
+server | Returns fresh results
+screen | Old charts stay dimmed until replaced
+== Live data
+server | Streams new points
+app | Groups them, redraws about once a second
+screen | Chart moves | Paused when the tab is hidden
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

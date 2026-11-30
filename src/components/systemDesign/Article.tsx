@@ -4,6 +4,7 @@ import Markdown, { type Components } from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { highlight } from '../atlas/highlight'
 import { Mermaid } from './Mermaid'
+import { FlowDiagram } from './FlowDiagram'
 import { slugify } from './markdown'
 
 const textOf = (node: ReactNode): string => {
@@ -42,6 +43,7 @@ const components: Components = {
     const block = isValidElement<{ className?: string; children?: ReactNode }>(children) ? children.props : null
     const language = block?.className?.replace('language-', '') ?? ''
     const code = textOf(block?.children).replace(/\n$/, '')
+    if (language === 'flow') return <FlowDiagram source={code} />
     return language === 'mermaid' ? <Mermaid source={code} /> : <CodeBlock code={code} language={language} />
   },
   h2: ({ children }) => <h2 id={slugify(textOf(children))}>{children}</h2>,

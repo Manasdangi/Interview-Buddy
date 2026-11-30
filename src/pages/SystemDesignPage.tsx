@@ -26,7 +26,7 @@ export default function SystemDesignPage() {
         <h1 className="mt-2 text-3xl font-semibold text-white">Top {systemDesignQuestions.length} frontend system design questions</h1>
         <p className="mt-3 text-slate-400">
           Every question is worked through the way an interview runs: clarifying questions, requirements, high-level design, low-level design,
-          data model, APIs, a key flow, deep dives, trade-offs and follow-ups, with diagrams throughout.
+          data model, APIs, a key flow, deep dives, trade-offs and follow-ups, with diagrams throughout. Each one opens with the whole flow on a single numbered diagram.
         </p>
       </header>
 

@@ -2,6 +2,33 @@
 
 Design the home feed of a social network: a long list of posts that loads as you scroll, lets you publish, react and comment, and shows new activity. It looks simple and touches almost everything: **pagination, caching, list performance, optimistic updates, media loading and real-time freshness**.
 
+## The whole flow at a glance
+
+```flow
+== Open the feed
+user | Opens the feed page
+server | Sends the page with the first posts | Content is visible quickly
+screen | Draws only posts near the viewport | This is called virtualization
+== Scroll for more
+user | Scrolls towards the end
+app | Asks for the next page with a cursor | ! Request fails: show Retry
+server | Returns the next posts and a new cursor
+app | Stores posts by id and appends them
+screen | New posts appear below | No jump, no duplicates
+== Publish a post
+user | Writes text, picks a photo
+app | Uploads the photo straight away | Gets back a media id
+user | Presses Post
+screen | Post appears at once as "sending"
+app | Sends it with an idempotency key | ! Fails: mark "retry", keep the draft
+server | Saves it once and returns the real post
+screen | Temporary post is replaced
+== Someone else posts
+server | Pushes a "new posts" event (SSE)
+screen | Shows a "3 new posts" button | Reading position does not move
+user | Taps the button to see them
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

@@ -2,6 +2,28 @@
 
 Design a reusable carousel (slider). The product is small, so the interviewer expects **depth**: a clean component API, correct **infinite looping**, touch gestures, smooth animation, image loading and accessibility.
 
+## The whole flow at a glance
+
+```flow
+== First paint
+user | Opens the page
+screen | Shows the first slide | Space reserved, no jump
+app | Loads this image and its neighbours | The rest load only when needed
+== Next slide
+user | Presses Next or swipes
+app | Changes the current index | The one piece of main state
+screen | Slides the track with CSS transform | ! Image not ready: placeholder
+screen | Announces "Slide 2 of 5"
+== Looping at the end
+user | Presses Next on the last slide
+screen | Animates to a copy of slide 1
+app | On animation end, jumps to real slide 1 | No animation, so nobody notices
+== Autoplay
+app | Timer moves to the next slide
+user | Hovers, focuses or hides the tab
+app | Pauses the timer | A visible Pause button too
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

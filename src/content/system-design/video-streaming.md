@@ -2,6 +2,30 @@
 
 Design the web client of a video product like YouTube or Netflix: browsing, the watch page and above all the **player**. The interviewer wants to hear about **adaptive bitrate streaming, buffering, player state, performance of the first frame and measuring playback quality**.
 
+## The whole flow at a glance
+
+```flow
+== Start playing
+user | Opens a video
+screen | Shows poster and title at once
+app | Asks for video details
+server | Returns manifest link and resume time
+app | Reads the manifest | Lists every quality, cut into segments
+server | CDN sends the first small segments | Low quality first, to start fast
+screen | First frame plays
+== While watching
+app | Measures network speed and buffer
+app | Picks quality for the next segment | Slow net: lower. Good net: higher
+server | CDN sends that segment | ! Fails: retry, then lower quality
+screen | Video keeps playing smoothly | Buffer empty: show a spinner
+== Seek and leave
+user | Drags the seek bar
+screen | Shows a thumbnail preview
+app | Fetches segments from the new time
+app | Saves progress regularly | Also when the page is hidden
+server | Remembers where you stopped
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

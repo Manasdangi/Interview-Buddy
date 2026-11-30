@@ -2,6 +2,30 @@
 
 Design the client of a document editor where many people type at once, as in Google Docs or Notion. The centre of the question is **concurrency: how edits made at the same time merge into the same result for everyone**, plus offline editing, presence, undo and editor performance.
 
+## The whole flow at a glance
+
+```flow
+== Open a document
+user | Opens the document
+app | Loads the copy saved on this device
+screen | Document is ready to edit
+app | Connects and says what it already has
+server | Checks access, sends missing changes
+== Type
+user | Types a word
+screen | Shows it at once | No waiting for the network
+app | Saves the change on the device
+app | Sends the change over WebSocket | ! Offline: keep editing, sync later
+server | Stores it and sends it to others
+== Others edit at the same time
+server | Delivers another person's change
+app | Merges it (CRDT) | Everyone ends with the same text
+screen | Updates the text and their cursor
+== Back online
+app | Both sides swap only what is missing
+screen | Shows "All changes saved"
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

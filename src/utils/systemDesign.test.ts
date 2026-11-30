@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { flowLanes, parseFlow } from '../components/systemDesign/flow'
 import { guideId, systemDesignQuestions } from '../data/systemDesign'
 
 const folder = new URL('../content/system-design/', import.meta.url)
@@ -7,6 +8,7 @@ const read = (id: string) => readFileSync(new URL(`${id}.md`, folder), 'utf8')
 
 const sections = [
   'What the interviewer is testing',
+  'The whole flow at a glance',
   'Questions to ask first',
   'Requirements',
   'High-level design (HLD)',
@@ -29,6 +31,25 @@ function section(article: string, title: string) {
   return article.slice(start, end < 0 ? undefined : end)
 }
 
+describe('flow diagrams', () => {
+  it('numbers steps across parts and reads the optional fields', () => {
+    const flow = parseFlow('== One\nuser | Clicks\n== Two\napp | Saves | Locally | ! Offline: later')
+    expect(flow.parts.map((part) => part.title)).toEqual(['One', 'Two'])
+    expect(flow.parts[1].steps[0]).toEqual({ number: 2, lane: 'app', title: 'Saves', detail: 'Locally', problem: 'Offline: later' })
+  })
+
+  it('renames the lanes', () => {
+    const flow = parseFlow('lanes: A | B | C | D\n== One\nserver | Replies')
+    expect(flowLanes.map((lane) => flow.lanes[lane])).toEqual(['A', 'B', 'C', 'D'])
+  })
+
+  it('rejects mistakes instead of dropping steps', () => {
+    expect(() => parseFlow('== One\nclient | Clicks')).toThrow()
+    expect(() => parseFlow('user | Clicks')).toThrow()
+    expect(() => parseFlow('lanes: A | B')).toThrow()
+  })
+})
+
 describe('system design content', () => {
   it('lists 20 questions with unique ids', () => {
     expect(systemDesignQuestions).toHaveLength(20)
@@ -45,6 +66,16 @@ describe('system design content', () => {
     const article = read(id)
     const headings = [...article.matchAll(/^## (.+)$/gm)].map((match) => match[1])
     expect(headings.map((heading) => sections.find((name) => heading.startsWith(name)) ?? heading)).toEqual(sections)
+
+    // One picture of the whole journey, short enough to take in and with at least one failure shown.
+    const flow = parseFlow(section(article, 'The whole flow at a glance').match(/```flow\n([\s\S]*?)\n```/)![1])
+    const steps = flow.parts.flatMap((part) => part.steps)
+    expect(flow.parts.length).toBeGreaterThanOrEqual(3)
+    expect(flow.parts.every((part) => part.steps.length > 0)).toBe(true)
+    expect(steps.length).toBeLessThanOrEqual(18)
+    expect(steps.some((step) => step.problem)).toBe(true)
+    expect(new Set(steps.map((step) => step.lane)).size).toBeGreaterThanOrEqual(3)
+    expect(steps.every((step) => step.title.length <= 55 && (step.detail ?? '').length <= 60 && (step.problem ?? '').length <= 60)).toBe(true)
 
     // Both levels of design are drawn, not only described.
     expect(section(article, 'High-level design (HLD)')).toContain('```mermaid')

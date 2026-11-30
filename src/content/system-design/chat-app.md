@@ -2,6 +2,29 @@
 
 Design the web client of a messaging product: a conversation list, a message thread, sending, delivery and read states, typing indicators and presence. The hard parts are **real-time transport, ordering, reliability on bad networks, local persistence and long scrolling histories**.
 
+## The whole flow at a glance
+
+```flow
+== Open the app
+user | Opens the chat app
+screen | Shows saved chats at once | Read from the device, no blank screen
+app | Opens one WebSocket | Tells the last message number it has
+server | Sends only missed messages
+== Send a message
+user | Types "hello" and presses Send
+app | Saves it in an outbox | Gives it a unique clientId
+screen | Shows the bubble as "sending" | The user does not wait
+app | Sends it over the socket | ! Offline: stays in the outbox, sent later
+server | Saves it and gives it an order number | Same clientId again is ignored
+screen | Tick changes to "sent"
+== The friend receives and reads it
+server | Pushes the message to the friend
+app | Merges it in order | ! Number skipped: fetch the missing ones
+screen | Friend sees the new message
+user | Friend opens the chat
+server | Tells the sender it was read | Tick changes to "read"
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

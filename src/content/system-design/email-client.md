@@ -2,6 +2,32 @@
 
 Design a webmail client like Gmail. It tests **large lists, a normalised cache, optimistic bulk actions, offline sync, safely displaying untrusted HTML and a keyboard-driven interface**.
 
+## The whole flow at a glance
+
+```flow
+== Open the inbox
+user | Opens the mail app
+screen | Shows saved inbox at once
+app | Asks "what changed since last time?"
+server | Returns new and changed threads
+screen | Updates the list and unread counts
+== Read a mail
+user | Opens a thread
+server | Returns the message body
+app | Cleans the HTML | Email content is not trusted
+screen | Shows it inside a locked iframe | Scripts cannot run
+== Archive, even offline
+user | Archives three mails
+screen | Removes them at once, offers Undo
+app | Saves the action in a queue | ! Offline: stays queued
+server | Applies it when the network returns | Rejected: mails come back
+== Send
+user | Writes a mail and presses Send
+app | Draft is already auto-saved
+screen | Shows "Undo send" for a few seconds
+server | Sends after the wait | ! Fails: draft is kept
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

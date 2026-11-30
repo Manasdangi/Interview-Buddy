@@ -2,6 +2,31 @@
 
 Design the web app of a photo sharing product like Instagram: a feed, stories and creating a post. It combines **media performance, the upload pipeline, optimistic social actions and mobile web behaviour**.
 
+## The whole flow at a glance
+
+```flow
+== Home feed
+user | Opens the app
+screen | Shows saved shell and placeholders
+server | Returns stories and posts
+screen | Loads photos as you scroll | Only one video plays at a time
+== Watch a story
+user | Taps a story
+app | Starts the timer when media is ready | Next story is preloaded
+screen | Moves on automatically | Press and hold pauses
+== Post a photo
+user | Picks a photo, crops, writes a caption
+app | Resizes the photo in a worker | Smaller upload, screen stays smooth
+screen | Shows the post as "uploading"
+app | Saves a draft, then uploads | ! Fails: keep draft and retry
+server | Processes the image, creates the post
+screen | Real post replaces the pending one
+== Like
+user | Double taps
+screen | Heart fills at once
+server | Saves the like | ! Fails: undo the heart
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

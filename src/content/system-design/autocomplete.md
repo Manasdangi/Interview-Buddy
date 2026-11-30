@@ -2,6 +2,28 @@
 
 Design a search box that suggests results while the user types, such as on Google, Amazon or a user picker. It is small enough to design completely, so expect depth: **timing, race conditions, caching, component API design and accessibility**.
 
+## The whole flow at a glance
+
+```flow
+== Typing
+user | Types "re" in the search box
+app | Waits for a short pause (debounce) | No request on every key
+app | Checks the cache for "re" | Found: show it, skip the server
+app | Sends the request | ! Fails: show error and Retry
+== User keeps typing
+user | Types one more letter: "rea"
+app | Cancels the old "re" request | An old answer can never overwrite
+app | Sends a request for "rea"
+server | Returns the top suggestions
+app | Saves them in the cache
+screen | Shows the list, highlights the match | Empty result: says "No matches"
+== Choosing
+user | Presses arrow keys, then Enter
+screen | Moves the highlight | Focus stays in the input
+app | Selects it and tells the page
+screen | Closes the list | Escape or outside click closes too
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

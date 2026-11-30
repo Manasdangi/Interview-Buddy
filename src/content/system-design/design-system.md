@@ -2,6 +2,27 @@
 
 Design a component library used by many teams. The focus shifts from servers to **architecture and API design: tokens, theming, composable components, accessibility, packaging, versioning and adoption**. Expect to design one or two components in detail.
 
+## The whole flow at a glance
+
+```flow
+lanes: People | Library | Automation | Product apps
+== Create a component
+user | Designer sets tokens | Colours, spacing, type
+screen | Tokens become CSS variables
+user | Developer builds a Button | Behaviour, styles, accessibility
+screen | Adds docs and live examples
+user | Opens a pull request
+== Check and release
+app | Runs tests, accessibility and visual checks | ! Any check fails: fix and rerun
+user | Core team reviews the API
+app | Publishes a new version | Semantic version and change notes
+== Use it
+server | App installs the new version
+server | Imports only the components it uses | Smaller bundle
+server | Theme changes token values | Component code stays the same
+user | Team reports a bug or a need | The cycle starts again
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

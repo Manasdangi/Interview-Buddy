@@ -2,6 +2,30 @@
 
 Design a reusable data table (data grid): sorting, filtering, pagination or endless scrolling, selection and large datasets. The interviewer looks at **where data work happens, virtualization, column configuration, state design and accessibility**.
 
+## The whole flow at a glance
+
+```flow
+== Load the table
+user | Opens the page
+app | Reads sort, filter and page from the URL
+screen | Shows a loading skeleton
+server | Filters, sorts and returns one page | ! Fails: error message and Retry
+screen | Draws only the visible rows | This is called virtualization
+== Filter and sort
+user | Types in a filter
+app | Waits briefly, goes back to page 1
+app | Cancels the old request, sends a new one | Old results never overwrite
+screen | Keeps old rows dimmed meanwhile
+server | Returns rows and total count
+screen | Shows the new rows | None found: show an empty state
+== Select and act
+user | Chooses "select all matching"
+app | Remembers the filter, not every id
+user | Presses Archive
+server | Applies it to all matching rows
+screen | Refreshes the table
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

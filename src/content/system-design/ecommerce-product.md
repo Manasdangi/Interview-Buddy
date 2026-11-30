@@ -2,6 +2,30 @@
 
 Design the product listing page (search results or a category) and the product detail page of a shop. This is a favourite for e-commerce companies. It tests **rendering strategy, SEO, filter state in the URL, caching data that changes at different speeds, and page performance**.
 
+## The whole flow at a glance
+
+```flow
+== Browse the list
+user | Opens a category
+server | Sends a ready-made page | Cached near the user, good for SEO
+screen | Products and filters are visible
+user | Ticks a filter
+app | Writes the filter into the URL | Back button and sharing work
+server | Returns matching products and counts | ! Fails: keep old results, Retry
+screen | List updates
+== Open a product
+user | Clicks a product
+server | Sends cached product page | Title, photos, description
+screen | Main image and price show first
+app | Asks for stock and delivery date | These change often
+server | Returns live values
+screen | Fills the reserved space | No layout shift
+== Add to cart
+user | Picks size, presses Add to cart
+screen | Cart count goes up at once
+server | Confirms and checks stock | ! Sold out: undo and explain
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |

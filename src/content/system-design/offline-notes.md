@@ -2,6 +2,30 @@
 
 Design a notes app that works fully **without a network** and syncs across devices. It tests **local-first architecture, Service Workers, IndexedDB, a sync protocol, conflict resolution and schema migration**.
 
+## The whole flow at a glance
+
+```flow
+== Open with no internet
+user | Opens the app
+app | Service Worker serves the app files
+app | Reads notes from IndexedDB
+screen | All notes are there
+== Edit offline
+user | Edits a note
+app | Saves note and a pending change together | Both are saved, or neither
+screen | Shows "Saved on this device"
+== Internet returns
+app | Pushes pending changes | Each says which version it edited
+server | Accepts if nobody else changed it
+app | Pulls changes made on other devices
+screen | Shows "Synced"
+== Same note changed twice
+server | Replies "conflict" with its copy
+app | Merges both with the old version | ! Same lines changed: keep both copies
+server | Saves the merged note
+screen | Shows the result | Nothing is lost silently
+```
+
 ## Questions to ask first
 
 | Question | Assumed answer for this design |
