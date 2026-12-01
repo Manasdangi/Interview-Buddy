@@ -14,6 +14,7 @@ import CompanyPage from '../pages/CompanyPage'
 const DsaPage = lazy(() => import('../pages/DsaPage'))
 const WebBasicsPage = lazy(() => import('../pages/WebBasicsPage'))
 const ResumeReviewPage = lazy(() => import('../pages/ResumeReviewPage'))
+const LinkedInScorePage = lazy(() => import('../pages/LinkedInScorePage'))
 const SystemDesignPage = lazy(() => import('../pages/SystemDesignPage'))
 const SystemDesignArticlePage = lazy(() => import('../pages/SystemDesignArticlePage'))
 
@@ -49,6 +50,14 @@ export function Router() {
         element={
           <Suspense fallback={<Loader />}>
             <ResumeReviewPage />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/linkedin"
+        element={
+          <Suspense fallback={<Loader />}>
+            <LinkedInScorePage />
           </Suspense>
         }
       />

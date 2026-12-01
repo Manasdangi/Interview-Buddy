@@ -15,6 +15,7 @@ const navItems = [
   { label: 'HTML/CSS/JS', to: '/web' },
   { label: 'System Design', to: '/system-design' },
   { label: 'Resume ATS', to: '/resume' },
+  { label: 'LinkedIn Score', to: '/linkedin' },
   { label: 'Dashboard', to: '/dashboard' },
 ]
 

@@ -4,7 +4,7 @@ import { cn } from '../../utils/cn'
 import './scanLoader.css'
 
 /** Shown while the resume is analysed: a resume being scanned, keywords lighting up, and the steps of the check. */
-const steps = [
+const resumeSteps = [
   { at: 0, label: 'Reading your resume like an ATS parser' },
   { at: 4, label: 'Pulling keywords from the job / role' },
   { at: 10, label: 'Matching hard and soft skills' },
@@ -13,7 +13,7 @@ const steps = [
   { at: 30, label: 'Calculating your score and writing fixes' },
 ]
 
-const tips = [
+const resumeTips = [
   'Hard skills carry 45 of the 100 points.',
   'Required skills count double compared with preferred ones.',
   'Paste a job description to get a real match rate.',
@@ -22,12 +22,29 @@ const tips = [
   'Numbers in bullets ("cut load time 40%") are noticed by recruiters.',
 ]
 
+const linkedinSteps = [
+  { at: 0, label: 'Reading your profile like a recruiter search' },
+  { at: 4, label: 'Pulling keywords recruiters use for the role' },
+  { at: 10, label: 'Checking headline, About and experience' },
+  { at: 18, label: 'Counting skills, numbers and extras' },
+  { at: 26, label: 'Calculating your score and writing fixes' },
+]
+
+const linkedinTips = [
+  'Your headline and About are what LinkedIn search reads first.',
+  'Recruiters filter by skills: list up to 50 and pin your top 3.',
+  'A custom profile URL looks better on your resume.',
+  'Numbers in experience lines make achievements believable.',
+]
+
 // Each line of the mini resume: width in %, and whether it is a keyword that lights up.
 const lines: Array<[number, boolean]> = [
   [70, false], [85, true], [60, false], [90, false], [75, true], [55, false], [80, true], [65, false], [88, false], [50, true], [72, false],
 ]
 
-export default function ScanLoader() {
+export default function ScanLoader({ variant = 'resume' }: { variant?: 'resume' | 'linkedin' }) {
+  const steps = variant === 'linkedin' ? linkedinSteps : resumeSteps
+  const tips = variant === 'linkedin' ? linkedinTips : resumeTips
   const [seconds, setSeconds] = useState(0)
 
   useEffect(() => {

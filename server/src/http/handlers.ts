@@ -15,6 +15,7 @@ import { listSummariesForUser, saveCompletedSummary, saveQuitSummary } from '../
 import { enforceRateLimit } from './rateLimit.js'
 import { reviewResume } from '../services/resumeReviewService.js'
 import { improveResume } from '../services/resumeImproveService.js'
+import { reviewLinkedIn } from '../services/linkedinReviewService.js'
 import { getSiteStats, recordSiteVisit } from '../services/siteStatsService.js'
 
 /** Framework-neutral request shape shared by the Express server and the Vercel functions. */
@@ -180,10 +181,14 @@ export const transcribe: ApiHandler = async (req) => {
 export const resumeReview: ApiHandler = async (req) => {
   const uid = await getRequestUserId(req.headers.authorization)
   const body = getBody(req)
-  // The rewrite shares this function (Vercel's plan limits how many there are) but has its own rate limit.
+  // The rewrite and the LinkedIn check share this function (Vercel's plan limits how many there are) but has its own rate limit.
   if (body.mode === 'improve') {
     enforceRateLimit(`resume-improve:${uid ?? req.ip ?? 'unknown'}`, 10, hourMs)
     return { status: 200, body: { improved: await improveResume(body) } }
+  }
+  if (body.mode === 'linkedin') {
+    enforceRateLimit(`linkedin:${uid ?? req.ip ?? 'unknown'}`, 10, hourMs)
+    return { status: 200, body: { linkedin: await reviewLinkedIn(body) } }
   }
   enforceRateLimit(`resume:${uid ?? req.ip ?? 'unknown'}`, 10, hourMs)
   const review = await reviewResume(body)
